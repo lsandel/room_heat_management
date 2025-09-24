@@ -50,14 +50,14 @@ T_control = T;
 m_dot_control = m_dot;
 
 # heat operating as faulty
-freq = 1/1800;  # ~ one cycle per 30 min
-noise = 0.3;    # noise amplitude
+freq = 1/180;  # ~ one cycle per 30 min
+noise = 5;    # noise amplitude
 oscillation = np.sin(2 * np.pi * freq * time);
 randomness = noise * (np.random.rand(len(time)) - 0.5);
-Q_dot_rad = Q_dot_rad0 * (0.5 + 0.5 * oscillation + randomness)
+Q_dot_rad = Q_dot_rad0 * (0.5 + 0.5 * oscillation + randomness);
 
 # Ensure no negative values
-Q_dot_rad = np.clip(Q_dot_rad, 0, None)
+Q_dot_rad = np.clip(Q_dot_rad, 0,1000);
 
 
 # free response
@@ -69,8 +69,9 @@ for i in range(len(time)-1):
     T_free[i+1] = T_free[i] + deltaT;
 
 plt.figure(1)
-plt.subplot(2,1,1)
-plt.plot(time/60, T_free, label = "free")
+plt.subplot(3,1,1)
+plt.plot(time/60+8, T_free, label = "free")
+plt.ylabel('Temperature [°C]')
 
 # PID control
 k_p = 1e-3;
@@ -91,9 +92,15 @@ for i in range(len(time)-1):
     
     m_dot_control[i] = m_dot;
 
-plt.plot(time/60, T_control, label = "P")
+plt.plot(time/60+8, T_control, label = "PI")
 plt.legend()
 
-plt.subplot(2,1,2)
-plt.plot(time/60, m_dot_control)
+plt.subplot(3,1,2)
+plt.plot(time/60+8, m_dot_control)
+plt.ylabel('Ventilation [kg/s]')
+
+plt.subplot(3,1,3)
+plt.plot(time/60+8, Q_dot_rad)
+plt.ylabel('Heater [W]')
+plt.xlabel('Time of day [h]')
 plt.show()
