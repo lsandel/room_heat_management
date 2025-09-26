@@ -14,5 +14,5 @@ I_max = 800; # max solar irradiance in day [W/m^2]
 
 # simulation time
 time_end = 12*60; #[min]
-length = 12*60 # amount of timesteps
+length = 12*60*6+1 # amount of timesteps
 time_step = 60; #[seconds]
